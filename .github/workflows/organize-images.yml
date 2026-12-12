@@ -1,0 +1,27 @@
+name: Organize images into assets folders
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/organize-images.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  organize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move images into assets folders
+        run: |
+          set -e
+          mkdir -p assets/logo assets/images assets/MenuImages
+          git mv saffron_and_spoon_icon.png saffron_and_spoon_logo.png saffron_and_spoon_navbar.png assets/logo/
+          git mv chickenburger.jpg crispyfries.jpg freshpizza.jpg hero-image.jpg hero-image.webp heroimage1.jpg heroimage2.jpg heroimage3.jpg heroimage4.jpg heroimage5.jpg restaurant1.jpg restaurant2.jpg assets/images/
+          git mv *.jfif assets/MenuImages/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Move images into assets folders"
+          git push
