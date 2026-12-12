@@ -1,0 +1,51 @@
+MEMBER 4 - DATABASE KI DETAIL
+=============================
+Database name : saffron_spoon  (pehle se bana hua hai)
+Mere naye tables : 2  (orders aur order_items)
+
+Menu ke items database me nahi hain (menu.php me array hai) aur cart session me hai.
+Is liye order ke waqt cart ke items order_items table me save kiye jate hain.
+
+
+TABLE 1: orders  (9 columns)
+----------------------------
+Har order ki main detail. Aik order = aik row.
+
+ 1. order_id        INT, Primary Key, Auto Increment  -> order ka number
+ 2. user_id         INT                               -> kis user ne order kiya
+ 3. customer_name   VARCHAR(100)                      -> customer ka naam
+ 4. phone           VARCHAR(15)                       -> phone number (03xxxxxxxxx)
+ 5. address         VARCHAR(255)                      -> delivery address
+ 6. payment_method  VARCHAR(30)                       -> Cash on Delivery / Easypaisa / JazzCash
+ 7. total           INT                               -> grand total (items + 150 delivery)
+ 8. status          VARCHAR(20), Default 'Pending'    -> Pending / Delivered / Cancelled
+ 9. order_date      TIMESTAMP, Default current time   -> order ki date aur time (khud ban jati hai)
+
+
+TABLE 2: order_items  (5 columns)
+---------------------------------
+Aik order ke andar jitne items hon, utni rows.
+
+ 1. item_id    INT, Primary Key, Auto Increment    -> row ka number
+ 2. order_id   INT, Foreign Key (orders.order_id)  -> ye item kis order ka hai
+ 3. item_name  VARCHAR(100)                        -> item ka naam
+ 4. price      INT                                 -> item ki price
+ 5. quantity   INT                                 -> kitni quantity
+
+
+RELATION
+--------
+users (1) ---> (Many) orders (1) ---> (Many) order_items
+  * aik user ke bohat se orders ho sakte hain
+  * aik order me bohat se items ho sakte hain
+  * order delete ho to uske items bhi khud delete ho jate hain
+
+
+DATABASE BANANE KA TAREEQA (phpMyAdmin)
+---------------------------------------
+ 1. XAMPP me Apache aur MySQL start karo
+ 2. Browser me localhost/phpmyadmin kholo
+ 3. Left side se "saffron_spoon" database select karo
+ 4. Upar "SQL" tab par click karo
+ 5. orders_tables.sql ka poora code copy karke paste karo
+ 6. "Go" dabao. orders aur order_items table ban jayenge
